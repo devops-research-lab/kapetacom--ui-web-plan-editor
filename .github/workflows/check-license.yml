@@ -1,17 +1,16 @@
 name: Check License Headers
-
-on: [push]
-
 jobs:
   check-license:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out Git repository
-        uses: actions/checkout@v3
-
-      - name: Check License Headers
-        uses: kapetacom/check-license-action@master
-        with:
-          holder: 'Kapeta Inc.'
-          license: 'BUSL-1.1'
-          sources: 'src/**/* stories/*'
+    - name: Check out Git repository
+      uses: actions/checkout@v3
+    - name: Check License Headers
+      uses: kapetacom/check-license-action@master
+      with:
+        holder: Kapeta Inc.
+        license: BUSL-1.1
+        sources: src/**/* stories/*
+'on':
+  push: null
+  workflow_dispatch: null
